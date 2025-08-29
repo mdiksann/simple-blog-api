@@ -1,6 +1,9 @@
 import 'dotenv/config';
 import express from 'express';
 import mysql from 'mysql2';
+import apiRouter from './src/routes/api.js';
+import authRouter from './src/routes/auth.js';
+import authMiddleware from './src/middleware/authMiddleware.js';
 
 const app = express();
 const port = 3000;
@@ -24,11 +27,11 @@ db.connect((err) => {
     console.log('Connected to the database');
 });
 
-import apiRouter from './src/routes/api.js';
 app.use('/api', apiRouter);
+app.use('/auth', authRouter);
 
 app.get('/', (req, res) => {
-    res.send('Success');
+    res.send('Welcome to the API');
 });
 
 app.listen(port, () => {
